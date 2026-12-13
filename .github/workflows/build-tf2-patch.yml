@@ -43,7 +43,7 @@ jobs:
       - name: Verify Visual Studio components
         shell: pwsh
         run: |
-          $vswhere = '${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe'
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
           $vs = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
           if (-not $vs) { throw 'Visual Studio 2022 with MSBuild and C++ tools is required.' }
           $msbuild = Join-Path $vs 'MSBuild\Current\Bin\MSBuild.exe'
