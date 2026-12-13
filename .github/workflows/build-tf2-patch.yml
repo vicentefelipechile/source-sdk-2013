@@ -53,9 +53,9 @@ jobs:
         shell: pwsh
         working-directory: src
         run: |
-          $entry = Select-String -Path everything.sln -Pattern '^Project\([^)]*\) = "Client \(TF\)", "([^"]+\.vcxproj)"' | Select-Object -First 1
+          $entry = Get-ChildItem -Path . -Recurse -Filter client_win64_tf.vcxproj -File | Select-Object -First 1
           if (-not $entry) { throw 'Client (TF) project was not found in everything.sln.' }
-          $project = $entry.Matches[0].Groups[1].Value
+          $project = $entry.FullName
           & $env:MSBUILD_PATH $project /m /p:Configuration=${{ inputs.configuration || 'Release' }} /p:Platform=x64 /v:minimal
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
