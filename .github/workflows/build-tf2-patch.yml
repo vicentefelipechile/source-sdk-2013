@@ -6,7 +6,7 @@ on:
       patch_ref:
         description: 'Branch or commit in this repository to compile'
         required: true
-        default: fov-teleport-fix
+        default: master
         type: string
       configuration:
         description: Build configuration
@@ -16,11 +16,6 @@ on:
         options:
           - Release
           - Debug
-  push:
-    branches:
-      - fov-teleport-fix
-      - 'patch/**'
-
 permissions:
   contents: read
 
@@ -32,7 +27,7 @@ jobs:
       - name: Check out SDK
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.patch_ref || github.ref }}
+          ref: ${{ inputs.patch_ref }}
           persist-credentials: false
 
       - name: Set up Python
